@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamsafar Rent A Car | Premium Car Rental Karachi</title>
+    <!-- Tailwind CSS for Premium UI Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate.css for Smooth, Beautiful Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#121212',
+                        brandGray: '#1E1E1E',
+                        brandGold: '#FFCC00',
+                        brandGoldHover: '#E6B800'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hover-scale { transition: all 0.3s ease; }
+        .hover-scale:hover { transform: translateY(-5px); }
+        .editable-input {
+            background: transparent;
+            border: 1px dashed transparent;
+            color: inherit;
+            transition: all 0.3s;
+        }
+        .admin-mode .editable-input {
+            background: #2D2D2D !important;
+            border: 1px dashed #FFCC00 !important;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-brandDark text-gray-100 font-sans antialiased">
+
+    <!-- TOP NAVIGATION BAR -->
+    <nav class="bg-brandGray/95 border-b border-gray-800 sticky top-0 z-50 backdrop-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brandGold text-brandDark p-2.5 rounded-lg font-black text-xl tracking-wider animate__animated animate__bounceIn">
+                    HAMSAFAR
+                </div>
+                <span class="text-sm uppercase tracking-widest text-gray-400 font-bold hidden sm:inline">Rent A Car</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#fleet" class="text-gray-300 hover:text-brandGold transition font-medium">Our Fleet</a>
+                <a href="#about" class="text-gray-300 hover:text-brandGold transition font-medium">Why Us</a>
+                <a href="#contact" class="text-gray-300 hover:text-brandGold transition font-medium">Contact</a>
+                <button onclick="toggleAdminModal()" class="text-xs text-gray-600 hover:text-brandGold transition"><i class="fa-solid fa-lock"></i> Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ADMIN STATUS BAR -->
+    <div id="adminStatusBar" class="bg-amber-500 text-brandDark px-4 py-2 text-center font-bold text-sm hidden flex flex-wrap justify-between items-center z-50 relative gap-2 sticky top-20 shadow-lg">
+        <span><i class="fa-solid fa-user-gear mr-2"></i> Admin Mode Active — Add vehicles and update images live!</span>
+        <div class="flex items-center gap-2">
+            <button onclick="addNewFleetItem()" class="bg-blue-700 text-white px-3 py-1 rounded shadow hover:bg-blue-800 transition text-xs font-bold">
+                <i class="fa-solid fa-plus mr-1"></i> Add New Vehicle
+            </button>
+            <button onclick="saveAllChanges()" class="bg-brandDark text-white px-4 py-1 rounded shadow hover:bg-black transition text-xs font-bold">Save Changes</button>
+            <button onclick="logoutAdmin()" class="bg-red-700 text-white px-3 py-1 rounded text-xs hover:bg-red-800 transition">Exit</button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-gradient-to-r from-black to-brandGray py-24 px-4 overflow-hidden border-b border-gray-800">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="animate__animated animate__fadeInLeft">
+                <span class="text-brandGold font-bold tracking-widest uppercase text-sm bg-brandGold/10 px-3 py-1.5 rounded-full">Premium Car Rental Service</span>
+                <h1 class="text-4xl md:text-6xl font-black text-white mt-4 mb-6 leading-tight">
+                    <input id="data-hero-title" class="editable-input w-full font-black focus:outline-none" value="Drive Karachi Comfortably With Us" disabled />
+                </h1>
+                <p class="text-gray-400 text-lg mb-8">
+                    <textarea id="data-hero-subtitle" class="editable-input w-full focus:outline-none rows-2 bg-transparent resize-none" disabled>Premium chauffeur driven & self-drive car rental services tailored to your budget across Karachi. Clean, maintained fleets ready 24/7.</textarea>
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://wa.me/923131090999" id="data-link-whatsapp" class="bg-brandGold text-brandDark font-bold px-8 py-4 rounded-xl shadow-lg hover:bg-brandGoldHover hover-scale flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i> Book via WhatsApp
+                    </a>
+                    <a href="#fleet" class="border border-gray-700 hover:border-brandGold text-white font-medium px-8 py-4 rounded-xl transition">View Fleet</a>
+                </div>
+            </div>
+            <div class="relative animate__animated animate__fadeInRight hidden md:block">
+                <div class="w-full h-80 bg-brandGray rounded-2xl border border-gray-800 overflow-hidden flex items-center justify-center relative shadow-2xl">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <i class="fa-solid fa-car-side text-gray-800 text-9xl"></i>
+                    <div class="absolute bottom-6 left-6 right-6">
+                        <p class="text-brandGold font-bold">Featured Ride</p>
+                        <h3 class="text-white font-bold text-xl">Toyota Grand Premium Sedan</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE FLEET SECTION -->
+    <section id="fleet" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16 animate__animated animate__fadeInUp">
+            <h2 class="text-3xl md:text-5xl font-black text-white">Select Your Ride</h2>
+            <p class="text-gray-400 mt-3">Choose from our daily updated local fleet options</p>
+        </div>
+
+        <div id="fleetContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Dynamic items populate here -->
+        </div>
+    </section>
+
+    <!-- BUSINESS SUMMARY / WHY CHOOSE US -->
+    <section id="about" class="bg-brandGray py-20 px-4 border-y border-gray-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 border border-gray-800 rounded-2xl bg-brandDark/50 hover-scale">
+                    <div class="w-12 h-12 bg-brandGold/10 rounded-xl flex items-center justify-center text-brandGold text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Fully Insured & Maintained</h3>
+                    <p class="text-gray-400 text-sm">Every single vehicle passes safety tests before dispatching to client destinations.</p>
+                </div>
+                <div class="p-8 border border-gray-800 rounded-2xl bg-brandDark/50 hover-scale">
+                    <div class="w-12 h-12 bg-brandGold/10 rounded-xl flex items-center justify-center text-brandGold text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">24/7 Breakdown Dispatch</h3>
+                    <p class="text-gray-400 text-sm">Stranded anywhere in Karachi? Our standby support response team is active round the clock.</p>
+                </div>
+                <div class="p-8 border border-gray-800 rounded-2xl bg-brandDark/50 hover-scale">
+                    <div class="w-12 h-12 bg-brandGold/10 rounded-xl flex items-center justify-center text-brandGold text-2xl mx-auto mb-4">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Zero Hidden Rates</h3>
+                    <p class="text-gray-400 text-sm">Clear upfront terms. No surprise additions to driver allowances or mileage calculations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & ADDRESS DETAILS -->
+    <section id="contact" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 bg-brandGray border border-gray-800 rounded-3xl p-8 md:p-12 shadow-2xl">
+            <div>
+                <h2 class="text-3xl font-black text-white mb-4">Get In Touch Immediately</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="text-brandGold text-xl mt-1"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-300">Phone Terminal</h4>
+                            <input id="data-contact-phone" class="editable-input text-gray-400 text-lg w-full font-mono focus:outline-none" value="+92 313 1090999" disabled />
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-brandGold text-xl mt-1"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4 class="font-bold text-gray-300">Main Office Address</h4>
+                            <textarea id="data-contact-address" class="editable-input text-gray-400 text-md w-full focus:outline-none rows-2 bg-transparent resize-none" disabled>Main Shahrah-e-Faisal Road, Near Block 6 PECHS, Karachi, Pakistan.</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-brandDark p-8 rounded-2xl border border-gray-800">
+                <h3 class="text-xl font-bold text-white mb-4">Check Fleet Availability</h3>
+                <form onsubmit="alert('Lead request received! Hamsafar booking office will contact you shortly.'); return false;" class="space-y-4">
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gray-500 font-bold mb-2">Select Vehicle Group</label>
+                        <select class="w-full bg-brandGray border border-gray-800 rounded-xl px-4 py-3 text-white focus:border-brandGold focus:outline-none">
+                            <option>Toyota Corolla GLi/Xli</option>
+                            <option>Honda Civic Sedan</option>
+                            <option>Suzuki Cultus VXL</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-gray-500 font-bold mb-2">Your Phone Number</label>
+                        <input type="tel" required placeholder="e.g. 03131090999" class="w-full bg-brandGray border border-gray-800 rounded-xl px-4 py-3 text-white focus:border-brandGold focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-brandGold hover:bg-brandGoldHover text-brandDark font-bold py-3 rounded-xl transition shadow-lg">
+                        Submit Booking Request
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-8 border-t border-gray-900 text-center text-sm text-gray-600">
+        <p>&copy; 2026 Hamsafar Rent A Car Karachi. All Rights Reserved.</p>
+    </footer>
+
+    <!-- MODAL POPUP FOR ADMIN CREDENTIAL LOGIN -->
+    <div id="adminModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-brandGray border border-gray-700 w-full max-w-md p-8 rounded-2xl shadow-2xl animate__animated animate__zoomIn">
+            <h3 class="text-2xl font-black text-white mb-2"><i class="fa-solid fa-lock text-brandGold"></i> System Gatekeeper</h3>
+            <p class="text-sm text-gray-400 mb-6">Enter administrative credentials to toggle editing functions.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 font-bold uppercase mb-1">Administrative User</label>
+                    <input type="text" id="adminUser" class="w-full bg-brandDark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brandGold">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 font-bold uppercase mb-1">Security Access Token</label>
+                    <input type="password" id="adminPass" class="w-full bg-brandDark border border-gray-700 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-brandGold">
+                </div>
+                <div class="flex gap-4 pt-2">
+                    <button onclick="attemptAdminLogin()" class="flex-1 bg-brandGold hover:bg-brandGoldHover text-brandDark font-bold py-2 rounded-lg transition">Authorize Access</button>
+                    <button onclick="toggleAdminModal()" class="bg-gray-800 hover:bg-gray-700 text-gray-300 font-medium px-4 py-2 rounded-lg transition">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL ARCHITECTURE SCRIPT -->
+    <script>
+        const defaultAppContent = {
+            heroTitle: "Drive Karachi Comfortably With Us",
+            heroSubtitle: "Premium chauffeur driven & self-drive car rental services tailored to your budget across Karachi. Clean, maintained fleets ready 24/7.",
+            contactPhone: "+92 313 1090999",
+            contactAddress: "Main Shahrah-e-Faisal Road, Near Block 6 PECHS, Karachi, Pakistan.",
+            whatsappLink: "https://wa.me/923131090999",
+            fleet: [
+                { id: 1, name: "Toyota Corolla X", category: "Sedan Class", price: "Rs. 6,500 / day", status: "Available", image: "" },
+                { id: 2, name: "Honda Civic Oriel", category: "Luxury Class", price: "Rs. 9,500 / day", status: "Available", image: "" },
+                { id: 3, name: "Suzuki Cultus VXL", category: "Economy Family", price: "Rs. 4,500 / day", status: "Available", image: "" }
+            ]
+        };
+
+        let appState = JSON.parse(localStorage.getItem('hamsafar_cms_data')) || defaultAppContent;
+        let isAdminActive = false;
+
+        function initWebsiteLayout() {
+            // Force the updated actual business number structure if legacy default exists in localStorage
+            if (appState.contactPhone === "+92 300 123 4567" || !appState.whatsappLink.includes("3131090999")) {
+                appState.contactPhone = "+92 313 1090999";
+                appState.whatsappLink = "https://wa.me/923131090999";
+            }
+
+            document.getElementById('data-hero-title').value = appState.heroTitle;
+            document.getElementById('data-hero-subtitle').value = appState.heroSubtitle;
+            document.getElementById('data-contact-phone').value = appState.contactPhone;
+            document.getElementById('data-contact-address').value = appState.contactAddress;
+            document.getElementById('data-link-whatsapp').href = appState.whatsappLink;
+
+            renderFleetCards();
+        }
+
+        function renderFleetCards() {
+            const container = document.getElementById('fleetContainer');
+            container.innerHTML = '';
+
+            appState.fleet.forEach((car, index) => {
+                const statusColor = car.status === 'Available' ? 'text-green-400 bg-green-500/10' : 'text-red-400 bg-red-500/10';
+                
+                const carVisualDisplay = car.image ? 
+                    `<img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover rounded-xl">` : 
+                    `<i class="fa-solid fa-car text-gray-700 text-4xl"></i>`;
+
+                const cardHtml = `
+                    <div class="bg-brandGray border border-gray-800 rounded-2xl p-6 shadow-xl hover-scale flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="text-xs uppercase font-bold tracking-widest text-brandGold">${car.category}</span>
+                                <span class="px-2.5 py-1 text-xs font-bold rounded-full ${statusColor}">${car.status}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-4">${car.name}</h3>
+                            <div class="h-32 bg-brandDark/40 rounded-xl border border-gray-900 flex items-center justify-center mb-4 overflow-hidden">
+                                ${carVisualDisplay}
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-800 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-gray-500">Rate</p>
+                                <p class="text-md font-bold text-white">${car.price}</p>
+                            </div>
+                            
+                            ${isAdminActive ? `
+                                <div class="flex flex-col gap-1">
+                                    <button onclick="editFleetItem(${index})" class="bg-amber-600 text-white text-[10px] px-2 py-1 rounded hover:bg-amber-700 transition">
+                                        <i class="fa-solid fa-pen"></i> Edit
+                                    </button>
+                                    <button onclick="deleteFleetItem(${index})" class="bg-red-700 text-white text-[10px] px-2 py-1 rounded hover:bg-red-800 transition">
+                                        <i class="fa-solid fa-trash"></i> Delete
+                                    </button>
+                                </div>
+                            ` : `
+                                <a href="https://wa.me/${appState.contactPhone.replace(/[^0-9]/g, '')}?text=Hi, I am interested in renting the ${car.name}" target="_blank" class="bg-brandDark hover:bg-black text-brandGold border border-brandGold/30 text-xs px-4 py-2 rounded-xl font-bold transition">
+                                    Rent Now
+                                </a>
+                            `}
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        function attemptAdminLogin() {
+            const user = document.getElementById('adminUser').value;
+            const pass = document.getElementById('adminPass').value;
+
+            if(user === 'admin' && pass === 'hamsafar2026') {
+                isAdminActive = true;
+                toggleAdminModal();
+                enterAdminDashboardMode();
+            } else {
+                alert('Invalid security tokens.');
+            }
+        }
+
+        function enterAdminDashboardMode() {
+            document.body.classList.add('admin-mode');
+            document.getElementById('adminStatusBar').classList.remove('hidden');
+            
+            document.getElementById('data-hero-title').removeAttribute('disabled');
+            document.getElementById('data-hero-subtitle').removeAttribute('disabled');
+            document.getElementById('data-contact-phone').removeAttribute('disabled');
+            document.getElementById('data-contact-address').removeAttribute('disabled');
+            
+            renderFleetCards();
+        }
+
+        function addNewFleetItem() {
+            const name = prompt("Enter Vehicle Model Name:");
+            if (!name) return;
+            const category = prompt("Enter Class Category:", "Sedan Class");
+            const price = prompt("Enter Rental Rate per day:", "Rs. 6,000 / day");
+            const image = prompt("Enter Car Image Web URL (Leave blank to use default icon placeholder):", "");
+            
+            const newCar = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                price: price,
+                status: "Available",
+                image: image || ""
+            };
+
+            appState.fleet.push(newCar);
+            renderFleetCards();
+        }
+
+        function editFleetItem(index) {
+            const car = appState.fleet[index];
+            const newName = prompt("Modify Vehicle Name:", car.name);
+            const newCategory = prompt("Modify Vehicle Class Type:", car.category);
+            const newPrice = prompt("Modify Pricing Schedule Label:", car.price);
+            const newImage = prompt("Modify Car Image Web URL (Leave blank or clear to use standard icon):", car.image);
+            const newStatus = confirm("Is vehicle available right now? Click OK for Available, Cancel for Booked Out") ? "Available" : "Booked Out";
+
+            if(newName && newCategory && newPrice) {
+                appState.fleet[index] = { ...car, name: newName, category: newCategory, price: newPrice, image: newImage || "", status: newStatus };
+                renderFleetCards();
+            }
+        }
+
+        function deleteFleetItem(index) {
+            if(confirm(`Remove the ${appState.fleet[index].name}?`)) {
+                appState.fleet.splice(index, 1);
+                renderFleetCards();
+            }
+        }
+
+        function saveAllChanges() {
+            appState.heroTitle = document.getElementById('data-hero-title').value;
+            appState.heroSubtitle = document.getElementById('data-hero-subtitle').value;
+            appState.contactPhone = document.getElementById('data-contact-phone').value;
+            appState.contactAddress = document.getElementById('data-contact-address').value;
+            appState.whatsappLink = `https://wa.me/${appState.contactPhone.replace(/[^0-9]/g, '')}`;
+
+            localStorage.setItem('hamsafar_cms_data', JSON.stringify(appState));
+            alert('All updates successfully compiled and saved to local disk memory layout!');
+            logoutAdmin();
+        }
+
+        function logoutAdmin() {
+            isAdminActive = false;
+            document.body.classList.remove('admin-mode');
+            document.getElementById('adminStatusBar').classList.add('hidden');
+            
+            document.getElementById('data-hero-title').setAttribute('disabled', 'true');
+            document.getElementById('data-hero-subtitle').setAttribute('disabled', 'true');
+            document.getElementById('data-contact-phone').setAttribute('disabled', 'true');
+            document.getElementById('data-contact-address').setAttribute('disabled', 'true');
+            
+            initWebsiteLayout();
+        }
+
+        window.onload = initWebsiteLayout;
+    </script>
+</body>
+</html>
